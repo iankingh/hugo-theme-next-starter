@@ -72,6 +72,15 @@ hugo --minify
 At minimum, replace the sample `baseURL`, title, author metadata, menus,
 content, and any enabled third-party integration settings before publishing.
 
+### Page-bundle images
+
+The bilingual image-viewer example shares eight images from
+`content/post/06-image-viewer/photos/`. With the pinned theme, Hugo publishes
+them at `/demo/image-viewer/photos/` for both languages; the English page
+does not get a separate `/en-us/` copy. Keep the image URLs pointed at that
+shared directory. When checking a build, validate the rendered `data-src`
+URLs as well as `src`: the theme uses a placeholder in `src` for lazy loading.
+
 ## Deployment and automation
 
 This repository has **no site build or GitHub Pages deployment workflow**.
@@ -79,11 +88,15 @@ Running `hugo --minify` produces a static `public/` directory that can be
 published by the hosting service of your choice.
 
 The only checked-in workflow, `.github/workflows/sync-2-gitee.yml`, runs when
-this repository's `main` branch receives a push, then mirrors the hard-coded
-upstream `hugo-next/hugo-theme-next-starter` source to its configured Gitee
-repository. It requires the `GITEE_RSA_PRIVATE_KEY` secret and does not build
-or deploy the example site. Forks should review or disable that workflow if
-they do not own the configured mirror.
+the canonical `hugo-next/hugo-theme-next-starter` repository's `main` branch
+receives a push, then mirrors the hard-coded upstream
+`hugo-next/hugo-theme-next-starter` source to its configured Gitee repository.
+The job is explicitly restricted to that repository, so forks cannot use their
+`GITEE_RSA_PRIVATE_KEY` secret through this workflow; pull requests do not
+trigger it. It requires that secret and does not build or deploy the example
+site. The mirror action is pinned to the verified upstream v1.3.1 commit.
+Forks should review or disable the workflow if they do not own the configured
+mirror.
 
 ## Updating the theme
 

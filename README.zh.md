@@ -65,15 +65,26 @@ hugo --minify
 發布前至少要替換範例 `baseURL`、標題、作者資訊、選單、文章，以及所有已啟用的
 第三方服務設定。
 
+### Page bundle 圖片
+
+雙語圖像瀏覽範例共用 `content/post/06-image-viewer/photos/` 中的八張圖片。
+使用目前固定版本的主題建置時，Hugo 會把它們發布至
+`/demo/image-viewer/photos/`，英文頁面不會另外產生 `/en-us/` 圖片副本。
+圖片網址應指向這個共用目錄。檢查建置結果時，除了 `src` 也需驗證
+`data-src`：主題為了延遲載入，會在 `src` 放置占位圖片。
+
 ## 部署與自動化
 
 本儲存庫**沒有網站建置或 GitHub Pages 部署工作流程**。執行
 `hugo --minify` 後，可將 `public/` 靜態檔交由自行選擇的託管服務發布。
 
-唯一的工作流程 `.github/workflows/sync-2-gitee.yml` 會在本儲存庫的 `main`
-收到 push 時執行，再將寫死的上游 `hugo-next/hugo-theme-next-starter` 來源鏡像
-到指定的 Gitee 儲存庫。它需要 `GITEE_RSA_PRIVATE_KEY` secret，且不會建置或
-部署範例網站。Fork 若不擁有該鏡像，應檢查或停用此工作流程。
+唯一的工作流程 `.github/workflows/sync-2-gitee.yml` 只會在正式的
+`hugo-next/hugo-theme-next-starter` 儲存庫 `main` 分支收到 push 時執行，再將
+寫死的上游來源鏡像到指定的 Gitee 儲存庫。工作本身明確限制在該儲存庫，
+因此 fork 無法透過此工作流程使用自己的 `GITEE_RSA_PRIVATE_KEY` secret；
+Pull Request 也不會觸發它。此工作流程需要該 secret，且不會建置或部署範例
+網站。鏡像 action 固定於經確認的上游 v1.3.1 commit。Fork 若不擁有該鏡像，
+應檢查或停用此工作流程。
 
 ## 更新主題
 
