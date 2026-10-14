@@ -19,10 +19,10 @@ title: Hugo NexT
 # 主题名称
 # Theme name
 theme: hugo-theme-next
-# 站点默认的语言和代码
-# Default language & code for website
+# 站点默认的语言和地区代码
+# Default language and locale for website
 defaultContentLanguage: zh-cn
-languageCode: zh-CN
+locale: zh-CN
 # 是否包含中文，日语，韩文
 # Whether contains Chinese, Japanese and Korean
 hasCJKLanguage: true

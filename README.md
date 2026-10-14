@@ -10,9 +10,19 @@ submodule.
 ## Requirements
 
 - Git
-- Hugo **Extended 0.146.0 or newer**, as required by the pinned theme
+- Hugo **Extended 0.158.0 or newer**. The pinned theme itself requires 0.146.0,
+  but the starter uses the replacement language configuration keys introduced
+  in Hugo 0.158.0.
 
-The checked-in theme pointer currently corresponds to Hugo NexT v4.8.3.
+The checked-in theme pointer currently corresponds to Hugo NexT v4.8.3, the
+latest stable theme release. The starter has also been built successfully with
+Hugo Extended 0.167.0, the latest stable Hugo release checked on 2026-10-07.
+
+The pinned theme v4.8.3 still emits deprecation warnings for its use of
+`.Site.Data`, `.Site.LanguageCode`, `.Language.LanguageName`, and
+`.Language.LanguageCode`. These warnings originate in upstream theme templates;
+the latest stable theme release checked here is v4.8.3, so the starter does not
+vendor or modify those templates.
 
 ## Clone with the theme
 
@@ -97,6 +107,9 @@ trigger it. It requires that secret and does not build or deploy the example
 site. The mirror action is pinned to the verified upstream v1.3.1 commit.
 Forks should review or disable the workflow if they do not own the configured
 mirror.
+
+The sample follow links enable RSS at `/rss.xml`. A WeChat QR image is
+site-specific and is intentionally not enabled until you add your own image.
 
 ## Updating the theme
 

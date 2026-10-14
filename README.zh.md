@@ -8,9 +8,16 @@
 ## 環境需求
 
 - Git
-- Hugo **Extended 0.146.0 以上**（依目前主題的最低版本要求）
+- Hugo **Extended 0.158.0 以上**。固定版本的主題本身要求 0.146.0 以上，
+  但範本使用 Hugo 0.158.0 引入的新語言設定欄位。
 
-儲存庫記錄的主題 pointer 目前對應 Hugo NexT v4.8.3。
+儲存庫記錄的主題 pointer 目前對應 Hugo NexT v4.8.3，這是目前最新的穩定版。
+截至 2026-10-07，範本亦已使用最新穩定版 Hugo Extended 0.167.0 成功建置。
+
+固定的主題 v4.8.3 仍會因使用 `.Site.Data`、`.Site.LanguageCode`、
+`.Language.LanguageName` 及 `.Language.LanguageCode` 而產生棄用警告。
+這些警告來自主題上游範本；截至目前確認的最新穩定版仍為 v4.8.3，
+因此範本不會複製或修改主題範本。
 
 ## 連同主題複製
 
@@ -85,6 +92,9 @@ hugo --minify
 Pull Request 也不會觸發它。此工作流程需要該 secret，且不會建置或部署範例
 網站。鏡像 action 固定於經確認的上游 v1.3.1 commit。Fork 若不擁有該鏡像，
 應檢查或停用此工作流程。
+
+範例訂閱連結使用 `/rss.xml`。WeChat QR 圖片屬於站點專屬內容；新增自己的圖片前，
+範本不會啟用該連結。
 
 ## 更新主題
 
