@@ -21,7 +21,7 @@
 
 ## 連同主題複製
 
-`.gitmodules` 使用 SSH 網址，因此最直接的方式需要已設定 GitHub SSH key：
+公開主題使用 HTTPS，無需設定 SSH 金鑰。
 
 ```bash
 git clone --recurse-submodules https://github.com/iankingh/hugo-theme-next-starter.git
@@ -31,13 +31,6 @@ cd hugo-theme-next-starter
 若先前未取得 submodule：
 
 ```bash
-git submodule update --init --recursive
-```
-
-只使用 HTTPS 時，可先在本機覆寫 submodule 網址：
-
-```bash
-git config submodule.themes/hugo-theme-next.url https://github.com/hugo-next/hugo-theme-next.git
 git submodule update --init --recursive
 ```
 
