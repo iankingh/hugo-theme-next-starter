@@ -26,8 +26,7 @@ vendor or modify those templates.
 
 ## Clone with the theme
 
-The submodule URL in `.gitmodules` uses SSH, so the shortest setup requires a
-GitHub SSH key:
+The public theme uses HTTPS. No SSH key is required.
 
 ```bash
 git clone --recurse-submodules https://github.com/iankingh/hugo-theme-next-starter.git
@@ -37,14 +36,6 @@ cd hugo-theme-next-starter
 If the repository was cloned without submodules:
 
 ```bash
-git submodule update --init --recursive
-```
-
-For an HTTPS-only checkout, override the submodule URL locally before
-initializing it:
-
-```bash
-git config submodule.themes/hugo-theme-next.url https://github.com/hugo-next/hugo-theme-next.git
 git submodule update --init --recursive
 ```
 
